@@ -17,5 +17,21 @@
 <body>
   <!-- 아래 따옴표 안의 글자를 지우고 /exec 주소를 붙여넣으세요 -->
   <iframe src="https://script.google.com/macros/s/AKfycbz6sg6GoVt1BimYBoCJUBhvOk2CrHVGtixVkgGJo0Mnw1S02flwGSs2oMlncS3WgPHm/exec" title="김복단 광개토 부동산" allow="clipboard-write; geolocation"></iframe>
+  <script>
+  // 대표님 전용 링크(#k=...)로 한 번 열면 이 휴대폰에서는 계속 대표님 모드로 열림
+  (function () {
+    var f = document.querySelector('iframe');
+    var base = f.getAttribute('src').split('?')[0], key = '';
+    var m = location.hash.match(/^#k=([0-9a-f]{40,})$/);
+    try {
+      if (location.hash === '#logout') localStorage.removeItem('ownerKey');
+      else if (m) localStorage.setItem('ownerKey', m[1]);
+      if (location.hash) history.replaceState(null, '', location.pathname);
+      key = localStorage.getItem('ownerKey') || '';
+    } catch (e) { key = m ? m[1] : ''; }
+    if (key) f.src = base + '?k=' + key;
+  })();
+  </script>
+ 
 </body>
 </html>
